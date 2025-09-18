@@ -190,6 +190,8 @@ pub const Window = opaque {
     pub const getPosition = getWindowPosition;
     pub const getSize = getWindowSize;
     pub const setTitle = setWindowTitle;
+    pub const setMouseGrab = setWindowMouseGrab;
+    pub const setRelativeMouseMode = setWindowRelativeMouseMode;
 };
 
 pub fn posUndefinedDisplay(x: i32) i32 {
@@ -231,6 +233,16 @@ pub fn setWindowTitle(window: *Window, title: [:0]const u8) void {
     SDL_SetWindowTitle(window, title);
 }
 extern fn SDL_SetWindowTitle(window: *Window, title: ?[*:0]const u8) void;
+
+pub fn setWindowMouseGrab(window: *Window, grabbed: bool) Error!void{
+    if(!SDL_SetWindowMouseGrab(window, grabbed)) return makeError();
+}
+extern fn SDL_SetWindowMouseGrab(window: *Window, grabbed: bool) bool;
+
+pub fn setWindowRelativeMouseMode(window: *Window, enabled: bool) Error!void{
+    if(!SDL_SetWindowRelativeMouseMode(window, enabled)) return makeError();
+}
+extern fn SDL_SetWindowRelativeMouseMode(window: *Window, enabled: bool) bool;
 
 pub fn getNumVideoDrivers() Error!u16 {
     const res = SDL_GetNumVideoDrivers();
